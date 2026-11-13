@@ -32,6 +32,7 @@
 
 #include <iomanip>
 #include <iostream>
+#include <ranges>
 
 #include "options.h"
 
@@ -457,28 +458,17 @@ void PackageToolPrivate::renderTypeTable(const QMap<QString, QString> &plugins)
     int nameWidth = nameHeader.length();
     int pathWidth = pathHeader.length();
 
-    QMapIterator<QString, QString> pluginIt(plugins);
-    while (pluginIt.hasNext()) {
-        pluginIt.next();
-        if (pluginIt.key().length() > nameWidth) {
-            nameWidth = pluginIt.key().length();
-        }
-
-        if (pluginIt.value().length() > pathWidth) {
-            pathWidth = pluginIt.value().length();
-        }
-    }
+    nameWidth = std::ranges::max(plugins.asKeyValueRange() | std::views::keys | std::views::transform(&QString::length));
+    pathWidth = std::ranges::max(plugins.asKeyValueRange() | std::views::values | std::views::transform(&QString::length));
 
     std::cout << nameHeader.toLocal8Bit().constData() << std::setw(nameWidth - nameHeader.length() + 2) << ' ' << pathHeader.toLocal8Bit().constData()
               << std::setw(pathWidth - pathHeader.length() + 2) << ' ' << std::endl;
     std::cout << std::setfill('-') << std::setw(nameWidth) << '-' << "  " << std::setw(pathWidth) << '-' << "  " << std::endl;
     std::cout << std::setfill(' ');
 
-    pluginIt.toFront();
-    while (pluginIt.hasNext()) {
-        pluginIt.next();
-        std::cout << pluginIt.key().toLocal8Bit().constData() << std::setw(nameWidth - pluginIt.key().length() + 2) << ' '
-                  << pluginIt.value().toLocal8Bit().constData() << std::setw(pathWidth - pluginIt.value().length() + 2) << std::endl;
+    for (const auto &[pluginName, pluginPath] : plugins.asKeyValueRange()) {
+        std::cout << pluginName.toLocal8Bit().constData() << std::setw(nameWidth - pluginName.length() + 2) << ' ' << pluginPath.toLocal8Bit().constData()
+                  << std::setw(pathWidth - pluginPath.length() + 2) << std::endl;
     }
 }
 

@@ -573,12 +573,9 @@ void Package::setContentsPrefixPaths(const QStringList &prefixPaths)
     } else {
         // the code assumes that the prefixes have a trailing slash
         // so let's make that true here
-        QMutableStringListIterator it(d->contentsPrefixPaths);
-        while (it.hasNext()) {
-            it.next();
-
-            if (!it.value().endsWith(QLatin1Char('/'))) {
-                it.setValue(it.value() % QLatin1Char('/'));
+        for (QString &prefix : d->contentsPrefixPaths) {
+            if (!prefix.endsWith(QLatin1Char('/'))) {
+                prefix = prefix % QLatin1Char('/');
             }
         }
     }
