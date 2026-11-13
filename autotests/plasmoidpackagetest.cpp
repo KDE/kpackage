@@ -316,7 +316,7 @@ void PlasmoidPackageTest::createAndUpdatePackage()
     qDebug() << "Installing " << packagePath;
 
     KJob *job = KPackage::PackageJob::update(m_defaultPackageStructure, packagePath, m_packageRoot);
-    connect(job, &KJob::finished, [this, job]() {
+    connect(job, &KJob::finished, this, [this, job]() {
         packageInstalled(job);
     });
     QSignalSpy spy(job, &KJob::finished);
@@ -340,7 +340,7 @@ void PlasmoidPackageTest::createAndUpdatePackage()
     rootDir2.removeRecursively();
 
     KJob *job2 = KPackage::PackageJob::update(m_defaultPackageStructure, packagePath, m_packageRoot);
-    connect(job2, &KJob::finished, [this, job2]() {
+    connect(job2, &KJob::finished, this, [this, job2]() {
         packageInstalled(job2);
     });
     QSignalSpy spy2(job2, &KJob::finished);
@@ -397,7 +397,7 @@ void PlasmoidPackageTest::uncompressPackageWithSubFolder()
 void PlasmoidPackageTest::cleanupPackage(const QString &packageName)
 {
     KJob *j = KPackage::PackageJob::uninstall(m_defaultPackageStructure, packageName, m_packageRoot);
-    connect(j, &KJob::finished, [this, j]() {
+    connect(j, &KJob::finished, this, [this, j]() {
         packageUninstalled(j);
     });
 
