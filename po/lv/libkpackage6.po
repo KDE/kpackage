@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kpackage package.
 #
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kpackage\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-27 01:00+0000\n"
-"PO-Revision-Date: 2024-02-20 16:32+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -41,7 +42,7 @@ msgstr "Nav tādas datnes: %1"
 #: kpackage/private/packagejobthread.cpp:206
 #, kde-format
 msgid "Could not open package file, unsupported archive format: %1 %2"
-msgstr "Neizdevās atvērt pakotnes datni, neatbilstošs arhīva formāts: %1 %2"
+msgstr "Neizdevās atvērt pakotnes datni, neatbalstīts arhīva formāts: %1 %2"
 
 #: kpackage/private/packagejobthread.cpp:214
 #, kde-format
@@ -94,12 +95,12 @@ msgstr "Nevarēja ieinstalēt atkarību: „%1“"
 #: kpackage/private/packagejobthread.cpp:326
 #, kde-format
 msgid "Could not move package to destination: %1"
-msgstr "Neizdevās pārvietot pakotni uz vietu: %1"
+msgstr "Neizdevās pārvietot pakotni uz galamērķi: %1"
 
 #: kpackage/private/packagejobthread.cpp:336
 #, kde-format
 msgid "Could not copy package to destination: %1"
-msgstr "Nevarēja nokopēt pakotni uz vietu: %1"
+msgstr "Neizdevās nokopēt pakotni uz galamērķi: %1"
 
 #: kpackage/private/packagejobthread.cpp:371
 #, kde-format
@@ -119,12 +120,12 @@ msgstr "Nevarēja dzēst pakotni no: %1"
 #: kpackagetool/kpackagetool.cpp:85
 #, kde-format
 msgid "Failed to generate a Package hash for %1"
-msgstr "Neizdevās ģenerēt „%1“ pakotnes jaucējkodu"
+msgstr "Neizdevās ģenerēt „%1“ pakotnes jaucējvērtību"
 
 #: kpackagetool/kpackagetool.cpp:88
 #, kde-format
 msgid "SHA1 hash for Package at %1: '%2'"
-msgstr "SHA1 jaucējkods pakotnei „%1“: „%2“"
+msgstr "SHA1 jaucējvērtība pakotnei „%1“: „%2“"
 
 #: kpackagetool/kpackagetool.cpp:143
 #, kde-format
@@ -144,7 +145,7 @@ msgctxt ""
 msgid "One of install, remove, upgrade or list is required."
 msgstr ""
 "Nepieciešama kāda no opcijām: „install“ (instalēt), „remove“ (noņemt), "
-"„list“ (uzskaitīt)."
+"„upgrade“ (atjaunināt), „list“ (uzskaitīt)."
 
 #: kpackagetool/kpackagetool.cpp:253 kpackagetool/kpackagetool.cpp:331
 #, kde-format
@@ -190,7 +191,7 @@ msgid ""
 "The packageroot and global options conflict with each other, please select "
 "only one."
 msgstr ""
-"Konfliktē „packageroot“ un globālās opcijas. Izvēlieties tikai vienu no tiem."
+"Konfliktē „packageroot“ un globālās opcijas. Izvēlieties tikai vienu no tām."
 
 #: kpackagetool/kpackagetool.cpp:455
 #, kde-format
@@ -266,13 +267,13 @@ msgstr "„KPackage“ pārvaldnieks"
 #, kde-format
 msgctxt "Do not translate <path>"
 msgid "Generate a SHA1 hash for the package at <path>"
-msgstr "Ģenerēt SHA1 jaucējkodu pakotnei, kas atrodas <path>"
+msgstr "Ģenerēt SHA1 jaucējvērtību pakotnei, kas atrodas <path>"
 
 #: kpackagetool/options.h:18
 #, kde-format
 msgid "For install or remove, operates on packages installed for all users."
 msgstr ""
-"Instalācijas un noņemšana attiecas uz pakotnēm, kas ir instalētas visiem "
+"Instalējot vai noņemot, darbojas ar pakotnēm, kas instalētas visiem "
 "lietotājiem."
 
 #: kpackagetool/options.h:27
@@ -287,8 +288,7 @@ msgid ""
 "Applet, etc."
 msgstr ""
 "Pakotnes tips, kas atbilst pakotnes spraudņa servisa tipam, piemēram, "
-"„KPackage“/vispārīga, „Plasma“/motīvs, „Plasma“/tapete, „Plasma“/sīklietotne "
-"u.c."
+"KPackage/Generic, Plasma/Theme, Plasma/Wallpaper, Plasma/Applet u. c."
 
 #: kpackagetool/options.h:36
 #, kde-format
@@ -331,7 +331,7 @@ msgid ""
 "directories for this KDE session will be searched instead."
 msgstr ""
 "Absolūtais ceļš uz pakotnes sakni. To nenorādot, sistēma meklēs šīs KDE "
-"sesijas standarta datu direktorijus."
+"sesijas standarta datu mapes."
 
 #: kpackagetool/options.h:82
 #, kde-format
